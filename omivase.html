@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OMI home (bold)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1f3f52;-webkit-font-smoothing:antialiased; background-color: #FFF8F7; }
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+nav a{transition:opacity .15s;opacity:.85}
+nav a:hover{opacity:1}
+footer a:hover{opacity:1}
+.sq{position:relative;aspect-ratio:1;overflow:hidden}
+.sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.card .shot{transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.card:hover .shot{transform:scale(1.04) rotate(-.5deg)}
+.card:hover .quick{opacity:1;transform:translateY(0)}
+.quick{transition:opacity .25s,transform .25s}
+.btn{transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.pill:hover{border-color:#4f8fc0}
+.step:hover{color:#4f8fc0}
+.field:focus{outline:none;border-color:#4f8fc0}
+.tnum{font-variant-numeric:tabular-nums}
+@keyframes cartBump{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+.cart-bump{animation:cartBump .5s ease}
+@keyframes addShrink{0%{transform:scale(1)}50%{transform:scale(.82)}100%{transform:scale(1)}}
+.add-shrink{animation:addShrink .35s ease}
+@keyframes shopPulse{0%{box-shadow:0 0 0 0 rgba(79,143,192,.35)}100%{box-shadow:0 0 0 26px rgba(79,143,192,0)}}
+.shop-pulse{animation:shopPulse .9s ease-out}
+.overlay{position:fixed;inset:0;background:rgba(58,31,43,.45);z-index:40;display:flex;justify-content:flex-end}
+.drawer{background:#FFF8F7;width:420px;max-width:92vw;height:100%;overflow-y:auto;padding:28px;box-sizing:border-box}
+.ghost{background:none;border:1px solid #e7d7c6;border-radius:999px;color:#7a5a4a;cursor:pointer;font-family:inherit}
+.linklike{background:none;border:0;cursor:pointer;font-family:inherit;color:#7a5a4a;text-decoration:underline;padding:0;font-size:13px}
+.marquee{overflow:hidden;white-space:nowrap;background:#4f8fc0}
+.marquee-track{display:inline-flex;animation:scroll 20s linear infinite}
+.marquee-seg{display:inline-flex;align-items:center;flex-shrink:0;color:#fdf6ec;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+#shop{padding:48px 32px 0 !important}
+#shop .grid4{gap:26px 18px !important;padding-top:24px !important}
+#shop .card h3{font-size:15px !important;margin:8px 0 2px !important}
+#shop .card .tnum{margin-top:3px !important;font-size:12px !important}
+#shop .card > div > div{font-size:11px !important}
+#faq > div{padding:56px 32px 64px !important}
+#faq .grid2{gap:12px !important}
+#faq .grid2 > div{padding:16px !important}
+#faq .grid2 h3{font-size:15px !important}
+#faq .grid2 p{font-size:13px !important;margin-top:6px !important;line-height:1.55 !important}
+@media (max-width:640px){
+  .grid4{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+  .grid3{grid-template-columns:1fr !important}
+  .grid2{grid-template-columns:1fr !important}
+  .hero-h1{font-size:40px !important}
+}
+</style>
+</helmet>
+
+<div style="width:100%;max-width:100%;overflow-x:hidden">
+
+  <div class="marquee" style="height:34px;display:flex;align-items:center">
+    <div class="marquee-track">
+      <span class="marquee-seg">FREE SHIPPING ON ORDERS OVER ₪99 &nbsp;·&nbsp; LAUNCH PRICE ₪80 &nbsp;·&nbsp; FREE SHIPPING ON ORDERS OVER ₪99 &nbsp;·&nbsp; LAUNCH PRICE ₪80 &nbsp;·&nbsp;</span>
+      <span class="marquee-seg">FREE SHIPPING ON ORDERS OVER ₪99 &nbsp;·&nbsp; LAUNCH PRICE ₪80 &nbsp;·&nbsp; FREE SHIPPING ON ORDERS OVER ₪99 &nbsp;·&nbsp; LAUNCH PRICE ₪80 &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:20;background:#4f8fc0;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div style="max-width:1160px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#top" onClick="{{goHome}}" style="font-family: 'Fraunces',serif; font-style: italic; font-size: 33px; font-weight: 600; color: #FEEADF; text-align: left">omi</a><nav style="display: flex; align-items: center; gap: 26px; font-size: 11px; color: #FEEBE0; font-family: &quot;Fraunces&quot;; text-transform: uppercase; letter-spacing: .06em; font-weight: 600">
+        <a href="#shop" onClick="{{goHome}}">Shop</a>
+        <a href="#" onClick="{{goAbout}}">The studio</a>
+        <a href="#faq" onClick="{{goHome}}">FAQ</a>
+      </nav>
+      <button class="pill" data-cart-icon="" onClick="{{openCart}}" style="display: flex; align-items: center; gap: 8px; font-size: 13px; border: 1px solid rgba(253,243,226,.35); border-radius: 999px; padding: 8px 16px; background: transparent; cursor: pointer; font-family: &quot;Fraunces&quot;; color: #fdf6ec">Cart
+        <span class="tnum{{bumpClass}}" style="min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#fdf6ec;color:#4f8fc0;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700">{{cartCount}}</span>
+      </button>
+    </div>
+  </header>
+
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
+  <section id="top" style="position:relative;width:100%;height:min(86vh,780px);min-height:460px;overflow:hidden">
+    <img src="/_blob/8c2903f875e10dabc9b71bdcf5e78d1c" alt="OMI vases with flowers" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(1.05) contrast(1.03)">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(31,63,82,.55) 0%, rgba(31,63,82,0) 30%)"></div>
+    <div style="position: absolute; inset: 0; background: url(&quot;/_blob/1206295c4e035f2ec70e485731c091df&quot;) center / cover no-repeat"></div>
+    <div style="position:absolute;top:28px;right:0;left:0;padding:0 16px 0 32px;max-width:1160px;margin:0 auto;display:flex;justify-content:flex-end">
+      <div style="max-width:280px;text-align:right">
+
+        <h1 class="hero-h1" style="margin: 14px 0 0; font-size: 42px; line-height: 1.1; font-style: italic; letter-spacing: -.02em; color: #4f8fc0; margin-top: 12px">Flowers look better in pairs.</h1>
+      </div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:0 32px 40px;max-width:1160px;margin:0 auto">
+
+      <a class="btn" href="#shop" style="height: 50px; padding: 0 28px; display: inline-flex; align-items: center; color: #fdf6ec; border-radius: 999px; font-size: 15px; font-weight: 600; background-color: #4f8fc0; font-family: &quot;Fraunces&quot;">Shop now</a>
+    </div>
+  </section>
+
+  <section style="max-width:1160px;margin:0 auto;padding:88px 32px 0">
+    <div class="grid3" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:48px;text-align:center">
+      <div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Always a pair</div>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #CC87CA; font-family: &quot;Fraunces&quot;">Every colour arrives as two vases that were chosen to sit beside each other.</p>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Small on purpose</div>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #CC87CA; font-family: &quot;Fraunces&quot;">Ten and eight centimetres, sized for one good stem rather than a bouquet.</p>
+      </div>
+      <div>
+        <div style="font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Printed one by one</div>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #CC87CA; font-family: &quot;Fraunces&quot;">Each pair runs on a small printer in Tel Aviv, finished and packed by hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" style="max-width:1160px;margin:0 auto;padding:88px 32px 0">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:2px solid #f0ddc8">
+      <h2 style="margin: 0; font-size: 13px; font-family: &quot;Fraunces&quot;; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #4f8fc0">Shop the pairs</h2>
+      <div style="font-size: 13px; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Eight colours</div>
+    </div>
+
+    <div class="grid4" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:56px 32px;padding:48px 0 0">
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card0.tint}};cursor:pointer" onClick="{{card0.view}}">
+          <img class="shot" src="{{card0.img}}" alt="{{card0.name}}">
+          <button class="quick" onClick="{{card0.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card0.view}}">{{card0.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card0.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card1.tint}};cursor:pointer" onClick="{{card1.view}}">
+          <img class="shot" src="{{card1.img}}" alt="{{card1.name}}">
+          <button class="quick" onClick="{{card1.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card1.view}}">{{card1.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card1.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card2.tint}};cursor:pointer" onClick="{{card2.view}}">
+          <img class="shot" src="{{card2.img}}" alt="{{card2.name}}">
+          <button class="quick" onClick="{{card2.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card2.view}}">{{card2.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card2.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card3.tint}};cursor:pointer" onClick="{{card3.view}}">
+          <img class="shot" src="{{card3.img}}" alt="{{card3.name}}">
+          <button class="quick" onClick="{{card3.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card3.view}}">{{card3.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card3.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card4.tint}};cursor:pointer" onClick="{{card4.view}}">
+          <img class="shot" src="{{card4.img}}" alt="{{card4.name}}">
+          <button class="quick" onClick="{{card4.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card4.view}}">{{card4.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card4.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card5.tint}};cursor:pointer" onClick="{{card5.view}}">
+          <img class="shot" src="{{card5.img}}" alt="{{card5.name}}">
+          <button class="quick" onClick="{{card5.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card5.view}}">{{card5.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card5.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card6.tint}};cursor:pointer" onClick="{{card6.view}}">
+          <img class="shot" src="{{card6.img}}" alt="{{card6.name}}">
+          <button class="quick" onClick="{{card6.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card6.view}}">{{card6.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card6.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="sq" style="border-radius:18px;background:{{card7.tint}};cursor:pointer" onClick="{{card7.view}}">
+          <img class="shot" src="{{card7.img}}" alt="{{card7.name}}">
+          <button class="quick" onClick="{{card7.add}}" style="position:absolute;left:12px;right:12px;bottom:12px;background:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;color:#fdf6ec;padding:11px 0;cursor:pointer;opacity:0;transform:translateY(6px)">Add to cart</button>
+        </div>
+        <h3 style="margin:16px 0 2px;font-size:18px;font-style:italic;text-align:center;cursor:pointer;color:#1f3f52" onClick="{{card7.view}}">{{card7.name}}</h3>
+        <div style="text-align:center">
+          <div style="font-size: 12px; color: #4f8fc0">{{card7.pair}}</div>
+          <div class="tnum" style="font-size:13px;font-weight:700;color:#4f8fc0;margin-top:6px">₪80<span style="color:#d8c3ae;font-weight:400;text-decoration:line-through;margin-left:6px">₪99</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="max-width:1160px;margin:96px auto 0;padding:0 32px 96px">
+    <div style="background:#4f8fc0;border-radius:24px;padding:64px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+      <div style="flex:1 1 380px;min-width:0;aspect-ratio:1;position:relative;border-radius:16px;overflow:hidden;background:#fdf6ec">
+        <img src="{{featured.img}}" alt="{{featured.name}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.12);filter:brightness(1.08) contrast(1.03)">
+      </div>
+      <div style="flex:1 1 320px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4f8fc0;background:#fdf6ec;border-radius:999px;padding:7px 16px">Pair of the week</div>
+        <div style="margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(253,243,226,.65)">{{featured.pair}}</div>
+        <h2 style="margin:10px 0 0;font-size:38px;line-height:1.1;font-style:italic;color:#fdf6ec">{{featured.name}}</h2>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.7;color:rgba(253,243,226,.8);max-width:42ch">{{featured.desc}}</p>
+        <p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:rgba(253,243,226,.6);max-width:42ch">A different pair, picked every week, mostly just because we like looking at it.</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:24px">
+          <span class="tnum" style="font-size:22px;font-weight:700;color:#fdf6ec">₪80</span>
+          <span class="tnum" style="font-size:15px;color:rgba(253,243,226,.55);text-decoration:line-through">₪99</span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;border:1px solid rgba(253,243,226,.35);border-radius:999px;height:48px">
+            <button class="step" onClick="{{dec}}" aria-label="Decrease quantity" style="width:44px;height:46px;background:none;border:0;font-size:16px;color:#fdf6ec;cursor:pointer;font-family:inherit">−</button>
+            <span class="tnum" style="width:28px;text-align:center;font-size:15px;color:#fdf6ec">{{qty}}</span>
+            <button class="step" onClick="{{inc}}" aria-label="Increase quantity" style="width:44px;height:46px;background:none;border:0;font-size:16px;color:#fdf6ec;cursor:pointer;font-family:inherit">+</button>
+          </div>
+          <button class="btn" onClick="{{addMain}}" style="flex:1 1 200px;height:48px;background:#fdf6ec;color:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">{{addLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="made" style="border-top: 1px solid #f0ddc8; background-color: #FFF8F7">
+    <div style="max-width:680px;margin:0 auto;padding:120px 32px;text-align:center">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FFFFFF; border-radius: 999px; padding: 6px 16px; background-color: #4f8fc0; font-family: &quot;Fraunces&quot;">How it's made</div>
+      <h2 style="margin: 22px 0 0; font-size: 38px; line-height: 1.2; font-style: italic; color: #97D2B0">One pair at a time</h2>
+      <p style="margin: 18px 0 0; color: #4F8FC0; font-size: 17px; line-height: 1.75; font-family: &quot;Fraunces&quot;">Every pair is printed in Tel Aviv on a small machine, one piece at a time. The fine ridges are not added texture, they are simply part of how it is made.</p>
+      <div class="grid3" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;margin-top:56px;text-align:left">
+        <div style="border-radius: 16px; padding: 24px; background-color: #ffffff">
+          <div style="width:30px;height:30px;border-radius:999px;background:#4f8fc0;color:#fdf6ec;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">1</div>
+          <div style="margin-top: 14px; font-size: 14px; font-weight: 700; color: #1f3f52; font-family: &quot;Fraunces&quot;">Printed layer by layer</div>
+          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4f8fc0; font-family: &quot;Fraunces&quot;">PLA, a plant-based plastic spun from cornstarch, built up one thin line at a time.</p>
+        </div>
+        <div style="border-radius: 16px; padding: 24px; background-color: #FFFFFF">
+          <div style="width: 30px; height: 30px; border-radius: 999px; color: #fdf6ec; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background-color: #4f8fc0">2</div>
+          <div style="margin-top: 14px; font-size: 14px; font-weight: 700; color: #1f3f52; font-family: &quot;Fraunces&quot;">Finished by hand</div>
+          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Every piece is cleaned, checked and paired by hand before it is packed.</p>
+        </div>
+        <div style="border-radius: 16px; padding: 24px; background-color: #FFFFFF">
+          <div style="width: 30px; height: 30px; border-radius: 999px; color: #fdf6ec; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background-color: #4f8fc0">3</div>
+          <div style="margin-top: 14px; font-size: 14px; font-weight: 700; color: #1f3f52; font-family: &quot;Fraunces&quot;">One at a time</div>
+          <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4f8fc0; font-family: &quot;Fraunces&quot;">No batches, no moulds. Just one pair at a time, made to order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="size" style="background-color: #FFF8F7">
+    <div style="max-width:720px;margin:0 auto;padding:40px 32px 120px;text-align:center">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffffff; border-radius: 999px; padding: 6px 16px; background-color: #4f8fc0; font-family: &quot;Fraunces&quot;">Size check</div>
+      <h2 style="margin: 22px 0 0; font-size: 36px; line-height: 1.2; font-style: italic; color: #cc87ca">Smaller than you think</h2>
+      <p style="margin: 16px 0 0; color: #4f8fc0; font-size: 16px; line-height: 1.7; font-family: &quot;Fraunces&quot;; max-width: 50ch; margin-left: auto; margin-right: auto">Both vases sit easily in one hand. Good for a single stem or a small cluster, not a full bouquet.</p>
+      <div style="margin-top:36px;border-radius:20px;overflow:hidden;position:relative">
+        <img src="/_blob/14e3548688178030faddf26d6e7bf6d8" alt="OMI vase pair held in a hand for scale, with a pink tulip" style="filter:brightness(1.02) contrast(1.02)">
+      </div>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#4f8fc0;border-radius:999px;padding:10px 20px">
+          <span style="font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:#fdf6ec">Skinny</span>
+          <span style="font-family:'Fraunces',serif;font-weight:700;font-size:15px;color:#fdf6ec">10 cm</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#cc87ca;border-radius:999px;padding:10px 20px">
+          <span style="font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:#fdf6ec">Chubby</span>
+          <span style="font-family:'Fraunces',serif;font-weight:700;font-size:15px;color:#fdf6ec">8 cm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background-color: #FEEAE8">
+    <div style="max-width:1160px;margin:0 auto;padding:96px 32px 104px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:2px solid #f0ddc8">
+
+      <h2 style="margin: 0; font-size: 13px; font-family: &quot;Fraunces&quot;; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #4f8fc0">Good to know</h2><div style="font-size: 13px; color: #4f8fc0; font-family: &quot;Fraunces&quot;; font-weight: 700">Before you buy</div>
+    </div>
+    <div class="grid2" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px;padding-top:40px">
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">What are they made of?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Each vase is 3D printed from premium PLA, a plant-based plastic made from cornstarch, then finished and packed by hand in Tel Aviv. A clean, matte material that holds colour beautifully.</p>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">How big are they?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Small on purpose. The chubby vase stands 8 cm, the skinny one 10 cm, each sized for a single stem or a delicate little cluster rather than a full bouquet.</p>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">Dried or fresh flowers?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Made for dried and preserved stems, which is what keeps that matte finish looking its best for years with nothing to maintain. No water, no wilting, no refills.</p>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">How do I keep them nice?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">A dry brush or a soft cloth is all they need. Keep them out of the dishwasher and away from direct heat.</p>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">How do I order?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Add a pair to your cart and tap checkout. We will copy your order and open our Instagram chat, so you can paste it straight in. Once it is confirmed, payment is an easy Bit or PayBox transfer, then your pair gets packed and sent your way.</p>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <h3 style="margin: 0; font-size: 17px; font-style: italic; color: #cc87ca">Can I mix colours or request a custom one?</h3>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.7; color: #4f8fc0; font-family: &quot;Fraunces&quot;">Pairs come as shown for single sets, but larger orders can mix colours, and we can consider custom requests too. Message us on Instagram and tell us what you are picturing.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section style="background-color: #4f8fc0">
+    <div style="max-width:1160px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+      <div style="flex:1 1 380px;min-width:0">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f0b98a">Stay close</div>
+        <h2 style="margin:14px 0 0;font-size:30px;line-height:1.2;font-style:italic;color:#fdf6ec">New colours, now and then</h2>
+        <p style="margin: 12px 0 0; color: #ffffff; font-size: 16px; line-height: 1.7; max-width: 44ch; font-family: &quot;Fraunces&quot;">We add a few colour pairs every season. Message us on Instagram and we will let you know personally when a new one drops.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+        <a href="https://ig.me/m/omi_vase" target="_blank" rel="noopener" onClick="{{notifyMe}}" class="btn" style="height: 48px; padding: 0 26px; color: #1f3f52; border: 0; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background-color: #FDE3DF; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Message us on Instagram</a>
+        <sc-if value="{{notifyCopied}}" hint-placeholder-val="{{false}}">
+          <p style="margin:0;font-size:13px;color:#fdf6ec">Message copied, paste it into the chat that just opened.</p>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#4f8fc0">
+    <div style="max-width:1160px;margin:0 auto;padding:40px 32px 64px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(253,243,226,.75)">
+      <div>OMI, Tel Aviv</div>
+      <div style="display:flex;gap:28px">
+        <a href="{{igProfileUrl}}" target="_blank" rel="noopener">Instagram</a><a href="#faq">FAQ</a><a href="mailto:omivase@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+  <sc-if value="{{isAbout}}" hint-placeholder-val="{{false}}">
+  <section style="max-width:1160px;margin:0 auto;padding:88px 32px 0">
+    <button class="linklike" onClick="{{goHome}}" style="font-size: 15px; font-family: &quot;Fraunces&quot;; color: #4f8fc0">← Back to shop</button>
+    <div style="max-width:600px;margin:48px 0 0;padding-left:22px;border-left:3px solid #cc87ca">
+      <h1 style="margin:0;font-size:44px;line-height:1.18;font-style:italic;color:#cc87ca">Where it actually gets made.</h1><p style="margin:18px 0 0;font-size:17px;line-height:1.8;color:#4f8fc0;font-family:&quot;Fraunces&quot;;max-width:44ch">Every pair starts as a sketch, gets modelled in three dimensions, then runs on a small printer until it is done. No factory, no big batches, just one small studio working through it one pair at a time.</p>
+    </div>
+
+  </section>
+
+  <section style="max-width:812px;margin:88px auto 0;padding:0 32px">
+    <div style="background:#4f8fc0;border-radius:20px;padding:38px;display:flex;flex-wrap:wrap;gap:38px;align-items:center">
+      <div style="flex:1 1 266px;min-width:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fdf6ec">
+        <img src="/_blob/cb10cc1871f4f2b37e82c8bffa957054" alt="Early sketches of the OMI vase pairs" style="width:100%;height:100%;object-fit:cover;object-position:center 35%">
+      </div>
+      <div style="flex:1 1 224px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4f8fc0;background:#fdf6ec;border-radius:999px;padding:6px 14px">Step 1</div>
+        <h2 style="margin:14px 0 0;font-size:23px;line-height:1.2;font-style:italic;color:#fdf6ec">Sketched first</h2>
+        <p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(253,243,226,.85);max-width:42ch">Every shape starts on paper, worked out by hand before anything touches a screen or a printer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:812px;margin:44px auto 0;padding:0 32px">
+    <div style="border-radius: 20px; padding: 38px; display: flex; flex-wrap: wrap-reverse; gap: 38px; align-items: center; justify-content: flex-end; background-color: #cc87ca">
+      <div style="flex:1 1 224px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4f8fc0;background:#fdf6ec;border-radius:999px;padding:6px 14px">Step 2</div>
+        <h2 style="margin:14px 0 0;font-size:23px;line-height:1.2;font-style:italic;color:#fdf6ec">Modelled in 3D</h2>
+        <p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(253,243,226,.85);max-width:42ch">The sketch becomes a real 3D model, checked and adjusted on screen until the proportions feel right.</p>
+      </div>
+      <div style="flex:1 1 266px;min-width:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fdf6ec">
+        <img src="/_blob/7f2af96bac261b798a7d06c8b28a6e04" alt="3D wireframe model of the OMI vase pairs" style="width:100%;height:100%;object-fit:cover">
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:812px;margin:44px auto 0;padding:0 32px">
+    <div style="background:#4f8fc0;border-radius:20px;padding:38px;display:flex;flex-wrap:wrap;gap:38px;align-items:center">
+      <div style="flex:1 1 266px;min-width:0;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fdf6ec">
+        <video autoplay="" muted="" loop="" playsinline="" style="width:100%;height:100%;object-fit:cover">
+          <source src="/_blob/3c5da3504ee74749890c991af20c9902" type="video/mp4">
+        </video>
+      </div>
+      <div style="flex:1 1 224px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4f8fc0;background:#fdf6ec;border-radius:999px;padding:6px 14px">Step 3</div>
+        <h2 style="margin:14px 0 0;font-size:23px;line-height:1.2;font-style:italic;color:#fdf6ec">Printed, layer by layer</h2>
+        <p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:rgba(253,243,226,.85);max-width:42ch">Then it runs on a small printer, one thin line at a time, until the pair is finished.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top: 120px; background-color: #FFF8F7">
+    <div style="max-width:1160px;margin:0 auto;padding:100px 32px">
+      <div>
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffffff; border-radius: 999px; padding: 6px 16px; background-color: #cc87ca">What they're made of</div>
+      <h2 style="margin: 18px 0 0; font-size: 30px; font-style: italic; color: #cc87ca; max-width: 28ch">Plant-based plastic, printed one line at a time</h2>
+      </div>
+      <div class="grid3" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px;margin-top:56px">
+        <div style="background:#6fa2d1;border-radius:20px;padding:24px">
+          <div style="font-size:14px;font-weight:700;color:#ffffff">Cornstarch, not petroleum</div>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#ffffff">Every pair is printed from PLA, a plant-based plastic made from cornstarch rather than crude oil.</p>
+        </div>
+        <div style="background:#6fa2d1;border-radius:20px;padding:24px">
+          <div style="font-size:14px;font-weight:700;color:#ffffff">Printed, not moulded</div>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#ffffff">No factory tooling, no plastic moulds. Each vase is built thin layer by layer on a small printer.</p>
+        </div>
+        <div style="background:#6fa2d1;border-radius:20px;padding:24px">
+          <div style="font-size:14px;font-weight:700;color:#ffffff">Finished by hand</div>
+          <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#ffffff">Every piece is checked, cleaned and paired by hand before it is ever packed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1160px;margin:0 auto;padding:96px 32px 120px">
+    <h2 style="margin: 0; font-size: 13px; font-family: &quot;Fraunces&quot;; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #cc87ca">What people are saying</h2>
+    <div class="grid2" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px;margin-top:32px">
+      <div style="border-radius:16px;padding:26px;background-color:#ffffff">
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:28px;color:#cc87ca;line-height:1">“</div>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.7; color: #cc87ca; font-family: &quot;Fraunces&quot;; background-color: #ffffff">I bought it as a housewarming gift and ended up keeping it for myself. Small, colourful, and the matte finish feels really nice.</p>
+        <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4f8fc0">Shira</div>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:28px;color:#cc87ca;line-height:1">“</div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.7;color:#cc87ca;font-family:&quot;Fraunces&quot;">I was pleasantly surprised by the print quality, it feels sturdy and well made. Ours sit in the living room with dried flowers.</p>
+        <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4f8fc0">Zohar</div>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:28px;color:#cc87ca;line-height:1">“</div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.7;color:#cc87ca;font-family:&quot;Fraunces&quot;">Exactly the size I was looking for on my desk without taking up space, adds a lot of colour to the room.</p>
+        <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4f8fc0">Dan</div>
+      </div>
+      <div style="border-radius: 16px; padding: 26px; background-color: #ffffff">
+        <div style="font-family:'Fraunces',serif;font-style:italic;font-size:28px;color:#cc87ca;line-height:1">“</div>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.7;color:#cc87ca;font-family:&quot;Fraunces&quot;">I ordered one pair and pretty quickly bought another set, the colour combinations are spot on.</p>
+        <div style="margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4f8fc0">Naomi</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1160px;margin:0 auto;padding:40px 32px 120px">
+    <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffffff;background:#cc87ca;border-radius:999px;padding:6px 16px">Lookbook</div>
+    <h2 style="margin:18px 0 0;font-size:30px;line-height:1.2;font-style:italic;color:#4f8fc0">OMI, in real rooms</h2>
+    <p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #4f8fc0; max-width: 52ch; font-family: &quot;Fraunces&quot;">Real pairs in real homes, not studio shots. This section fills in as the photos come in.</p>
+  </section>
+  </sc-if>
+
+  <!-- PRODUCT QUICK VIEW -->
+  <sc-if value="{{showProduct}}" hint-placeholder-val="{{false}}">
+    <div class="overlay" style="justify-content:center;align-items:center" onClick="{{closeProduct}}">
+      <div style="position:relative;background:#4f8fc0;border-radius:20px;max-width:860px;width:92vw;max-height:88vh;overflow-y:auto;padding:36px;box-sizing:border-box;display:flex;gap:40px;flex-wrap:wrap" onClick="{{stop}}">
+        <button class="ghost" onClick="{{closeProduct}}" aria-label="Close" style="position:absolute;top:20px;right:20px;width:36px;height:36px;padding:0;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;background:#fdf6ec;color:#4f8fc0;border:0">✕</button>
+        <div class="sq" style="flex:1 1 320px;min-width:0;border-radius:16px;background:#fdf6ec">
+          <img src="{{selected.img}}" alt="{{selected.name}}">
+        </div>
+        <div style="flex:1 1 300px;min-width:0">
+          <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(253,243,226,.65)">{{selected.pair}}</div>
+          <h2 style="margin:12px 0 0;font-size:32px;line-height:1.15;font-style:italic;color:#fdf6ec">{{selected.name}}</h2>
+          <p style="margin:14px 0 0;font-size:15px;line-height:1.7;color:rgba(253,243,226,.8)">{{selected.desc}}</p>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:22px">
+            <span class="tnum" style="font-size:20px;font-weight:700;color:#fdf6ec">₪80</span>
+            <span class="tnum" style="font-size:14px;color:rgba(253,243,226,.55);text-decoration:line-through">₪99</span>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;border:1px solid rgba(253,243,226,.35);border-radius:999px;height:46px">
+              <button class="step" onClick="{{pdec}}" aria-label="Decrease quantity" style="width:42px;height:44px;background:none;border:0;font-size:16px;color:#fdf6ec;cursor:pointer;font-family:inherit">−</button>
+              <span class="tnum" style="width:26px;text-align:center;font-size:15px;color:#fdf6ec">{{pqty}}</span>
+              <button class="step" onClick="{{pinc}}" aria-label="Increase quantity" style="width:42px;height:44px;background:none;border:0;font-size:16px;color:#fdf6ec;cursor:pointer;font-family:inherit">+</button>
+            </div>
+            <button class="btn{{addedPulseClass}}" onClick="{{selected.addFromModal}}" style="flex:1 1 180px;height:46px;background:#fdf6ec;color:#4f8fc0;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">{{pAddLabel}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CART DRAWER -->
+  <sc-if value="{{showCart}}" hint-placeholder-val="{{false}}">
+    <div class="overlay" onClick="{{closeCart}}">
+      <div class="drawer" onClick="{{stop}}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0;font-size:19px;font-style:italic;color:#1f3f52">Your cart</h2>
+          <button class="ghost" onClick="{{closeCart}}" style="padding:6px 12px;font-size:12px">Close</button>
+        </div>
+
+        <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}">
+          <p style="margin-top:40px;color:#4f8fc0;font-size:14px">Your cart is empty. Add a pair to get started.</p>
+        </sc-if>
+
+        <sc-for list="{{cartLines}}" as="line" hint-placeholder-count="2">
+          <div style="display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #f0ddc8;align-items:center">
+            <div class="sq" style="width:64px;height:64px;border-radius:12px;background:{{line.tint}};flex:0 0 auto">
+              <img src="{{line.img}}" alt="{{line.name}}">
+            </div>
+            <div style="flex:1 1 auto;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:#1f3f52">{{line.name}}</div>
+              <div class="tnum" style="font-size:13px;color:#4f8fc0;margin-top:2px">₪80</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+                <div style="display:flex;align-items:center;border:1px solid #cfe3f1;border-radius:999px;height:32px">
+                  <button class="step" onClick="{{line.dec}}" style="width:28px;height:30px;background:none;border:0;font-size:14px;color:#4f8fc0;cursor:pointer;font-family:inherit">−</button>
+                  <span class="tnum" style="width:20px;text-align:center;font-size:13px;color:#4f8fc0">{{line.qty}}</span>
+                  <button class="step" onClick="{{line.inc}}" style="width:28px;height:30px;background:none;border:0;font-size:14px;color:#4f8fc0;cursor:pointer;font-family:inherit">+</button>
+                </div>
+                <button class="linklike" onClick="{{line.remove}}" style="color:#4f8fc0">Remove</button>
+              </div>
+            </div>
+            <div class="tnum" style="font-size:14px;font-weight:700;color:#1f3f52">₪{{line.lineTotal}}</div>
+          </div>
+        </sc-for>
+
+        <sc-if value="{{cartHasItems}}" hint-placeholder-val="{{false}}">
+          <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#4f8fc0">Click checkout and we'll copy your order and open our Instagram chat, so you can just paste it straight in. Once it's confirmed, payment is an easy Bit or PayBox transfer 🌸</p>
+          <div style="margin-top:14px;padding-top:18px;border-top:1px solid #f0ddc8;font-size:14px;color:#4f8fc0">
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Subtotal</span><span class="tnum">₪{{subtotal}}</span></div>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer" onClick="{{toggleShipping}}">
+              <span style="width:18px;height:18px;border-radius:5px;border:1px solid #4f8fc0;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fdf6ec;background:{{shipBoxBg}}">{{shipCheckMark}}</span>
+              <span style="flex:1 1 auto">Add shipping within Tel Aviv</span>
+              <span class="tnum">₪{{shippingCost}}</span>
+            </label>
+            <div style="display:flex;justify-content:space-between;padding:10px 0 0;color:#1f3f52;font-weight:700;font-size:16px"><span>Total</span><span class="tnum">₪{{orderTotal}}</span></div>
+          </div>
+          <button class="btn" onClick="{{goCheckout}}" style="width:100%;height:50px;margin-top:20px;background:#4f8fc0;color:#fdf6ec;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Checkout</button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ORDER SUMMARY -> INSTAGRAM -->
+  <sc-if value="{{showCheckout}}" hint-placeholder-val="{{false}}">
+    <div class="overlay" style="justify-content:center;align-items:center">
+      <div style="background:#fdf6ec;border-radius:20px;max-width:460px;width:92vw;max-height:88vh;overflow-y:auto;padding:36px;box-sizing:border-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h2 style="margin:0;font-size:19px;font-style:italic;color:#1f3f52">Your order</h2>
+          <button class="ghost" onClick="{{backToCart}}" style="padding:6px 12px;font-size:12px">Back to cart</button>
+        </div>
+
+        <div style="font-size:13px;color:#7a5a4a">
+          <sc-for list="{{cartLines}}" as="line" hint-placeholder-count="2">
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>{{line.name}} × {{line.qty}}</span><span class="tnum">₪{{line.lineTotal}}</span></div>
+          </sc-for>
+          <sc-if value="{{shippingOn}}" hint-placeholder-val="{{false}}">
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Shipping within Tel Aviv</span><span class="tnum">₪{{shippingCost}}</span></div>
+          </sc-if>
+          <div style="display:flex;justify-content:space-between;padding:8px 0 0;border-top:1px solid #f0ddc8;margin-top:8px;color:#1f3f52;font-weight:700"><span>Total</span><span class="tnum">₪{{orderTotal}}</span></div>
+        </div>
+
+        <p style="margin:20px 0 0;font-size:14px;line-height:1.65;color:#7a5a4a">Tap below and we'll copy your order and open our Instagram chat, so you can just paste it straight in. Once it's confirmed, payment is an easy Bit or PayBox transfer 🌸</p>
+
+        <a href="https://ig.me/m/omi_vase" target="_blank" rel="noopener" onClick="{{goInstagram}}" class="btn" style="width:100%;height:50px;margin-top:16px;background:#4f8fc0;color:#fdf6ec;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box">Message us on Instagram</a>
+        <a href="{{mailtoHref}}" onClick="{{goInstagram}}" class="linklike" style="display:block;text-align:center;margin-top:14px;color:#4f8fc0">Or email us instead</a>
+
+        <sc-if value="{{showCopiedNote}}" hint-placeholder-val="{{false}}">
+          <p style="margin:14px 0 0;font-size:13px;color:#4f8fc0;text-align:center">Order summary copied. Paste it into the chat that just opened.</p>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = {
+      page: 'home',
+      cart: {}, selectedKey: 'Campari', pqty: 1,
+      showProduct: false, showCart: false, showCheckout: false,
+      qty: 1, added: false, showCopiedNote: false,
+      bump: false, shipping: false
+    };
+  }
+
+  data(){
+    return [
+      { name: 'Pavlova',     pair: 'Pink and milk',  img: '/_blob/8635ba23cc69248fa04cc8b2bad68ec2', tint: '#fbe6ea', desc: 'Soft pink next to warm milk, the gentlest pairing in the lineup. One chubby, one skinny, both in a quiet matte finish.' },
+      { name: 'Campari', pair: 'Mint and red',    img: '/_blob/c251114fb130b4f7d393a3928d598c26', tint: '#e3f3ea', desc: 'The loud one. Mint next to a deep red, one chubby and one skinny, both in a soft matte finish.' },
+      { name: 'Spritz',     pair: 'Red and milk',   img: '/_blob/edd4011349bfa4a36aebcc1146349487', tint: '#f7ddd6', desc: 'Red meets warm milk, sharp against soft. One chubby, one skinny, both in a quiet matte finish.' },
+      { name: 'Flamingo',       pair: 'Blue and pink',   img: '/_blob/8c2903f875e10dabc9b71bdcf5e78d1c', tint: '#dce9f1', desc: 'Blue and pink, a calm seaside pairing. One chubby, one skinny, both in a soft matte finish.' },
+      { name: 'Pistachio',  pair: 'Milk and mint',  img: '/_blob/b9830381d1d6f3e2209be9815803a09c', tint: '#eef6ea', desc: 'Milk and mint, the quietest pair in the set. One chubby, one skinny, both in a soft matte finish.' },
+      { name: 'Reef',     pair: 'Blue and mint',   img: '/_blob/f2d8e46aea97f98956cc5dfc856bfa18', tint: '#dcf0ea', desc: 'Blue and mint, cool and understated. One chubby, one skinny, both in a soft matte finish.' },
+      { name: 'Grapefruit', pair: 'Pink and red',    img: '/_blob/931dcae326607d4448e1849c4fef5095', tint: '#fbe0d6', desc: 'Pink and red, warm against warm. One chubby, one skinny, both in a soft matte finish.' },
+      { name: 'Marzipan',   pair: 'Mint and pink',   img: '/_blob/1fd056dd4f0506a213953d5f4dc92fce', tint: '#f3e9d6', desc: 'Mint and pink, soft and playful. One chubby, one skinny, both in a soft matte finish.' }
+    ];
+  }
+
+  addToCart(name, n){
+    const cart = { ...this.state.cart };
+    cart[name] = (cart[name] || 0) + n;
+    this.setState({ cart, added: true, bump: true });
+    clearTimeout(this._bumpTimer);
+    this._bumpTimer = setTimeout(() => this.setState({ bump: false }), 500);
+  }
+
+  flyToCart(e){
+    try {
+      const btn = e && (e.currentTarget || e.target);
+      if (!btn) return;
+      const card = btn.closest('.card') || btn;
+      const cartEl = document.querySelector('[data-cart-icon]');
+      if (!cartEl) return;
+      const startRect = card.getBoundingClientRect();
+      const endRect = cartEl.getBoundingClientRect();
+      const clone = card.cloneNode(true);
+      Object.assign(clone.style, {
+        position: 'fixed', left: startRect.left + 'px', top: startRect.top + 'px',
+        width: startRect.width + 'px', height: startRect.height + 'px',
+        margin: '0', zIndex: '999', pointerEvents: 'none',
+        transition: 'transform 1.15s cubic-bezier(.3,.85,.35,1), opacity .95s ease .2s',
+        transformOrigin: 'center center', willChange: 'transform, opacity'
+      });
+      document.body.appendChild(clone);
+      const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+      const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+      requestAnimationFrame(() => {
+        clone.style.transform = `translate(${dx}px, ${dy}px) scale(.05) rotate(10deg)`;
+        clone.style.opacity = '0';
+      });
+      setTimeout(() => clone.remove(), 1200);
+    } catch (err) {}
+  }
+
+  notifyMe(){
+    try {
+      const msg = "Hi! I'd love to hear when OMI has new colour pairs 🌸";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      this.setState({ notified: true });
+      clearTimeout(this._notifyTimer);
+      this._notifyTimer = setTimeout(() => this.setState({ notified: false }), 4000);
+    } catch (err) {}
+  }
+
+  goShop(e){
+    if (e && e.preventDefault) e.preventDefault();
+    const el = document.getElementById('shop');
+    if (!el) { window.location.hash = '#shop'; return; }
+    const startY = window.scrollY;
+    const endY = el.getBoundingClientRect().top + startY - 80;
+    const dist = endY - startY;
+    const duration = 900;
+    const startT = performance.now();
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      const p = Math.min((now - startT) / duration, 1);
+      window.scrollTo(0, startY + dist * ease(p));
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        el.classList.add('shop-pulse');
+        setTimeout(() => el.classList.remove('shop-pulse'), 900);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  renderVals(){
+    const IG_HANDLE = 'omi_vase';
+    const all = this.data();
+    const byName = Object.fromEntries(all.map((p) => [p.name, p]));
+    const cartKeys = Object.keys(this.state.cart).filter((k) => this.state.cart[k] > 0);
+
+    const pairs = all.map((p) => ({
+      ...p,
+      view: () => this.setState({ selectedKey: p.name, pqty: 1, showProduct: true }),
+      add: (e) => { this.flyToCart(e); this.addToCart(p.name, 1); }
+    }));
+
+    const weekIndex = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000)) % all.length;
+    const featured = all[weekIndex];
+    const selectedBase = byName[this.state.selectedKey] || featured;
+    const selected = {
+      ...selectedBase,
+      addFromModal: (e) => { this.flyToCart(e); this.addToCart(selectedBase.name, this.state.pqty); this.setState({ pqty: 1 }); }
+    };
+
+    const cartLines = cartKeys.map((name) => {
+      const item = byName[name];
+      const qty = this.state.cart[name];
+      return {
+        name: item.name,
+        img: item.img,
+        tint: item.tint,
+        qty,
+        lineTotal: qty * 80,
+        inc: () => this.setState({ cart: { ...this.state.cart, [name]: qty + 1 } }),
+        dec: () => {
+          const next = Math.max(qty - 1, 0);
+          const cart = { ...this.state.cart };
+          if (next === 0) delete cart[name]; else cart[name] = next;
+          this.setState({ cart });
+        },
+        remove: () => {
+          const cart = { ...this.state.cart };
+          delete cart[name];
+          this.setState({ cart });
+        }
+      };
+    });
+
+    const subtotal = cartLines.reduce((s, l) => s + l.lineTotal, 0);
+    const cartCount = cartLines.reduce((s, l) => s + l.qty, 0);
+    const shippingCost = 25;
+    const shippingOn = this.state.shipping && cartLines.length > 0;
+    const orderTotal = subtotal + (shippingOn ? shippingCost : 0);
+
+    const buildOrderMessage = () => {
+      const itemLines = cartLines.map((l) => `${l.name} pair${l.qty > 1 ? ` x${l.qty}` : ''}, ₪${l.lineTotal}`).join('\n');
+      const shippingLine = shippingOn ? `+ Shipping, ₪${shippingCost}\n` : '';
+      return `Hi OMI team 🌸\nI'd love to make an order ✨\n\n${itemLines}\n${shippingLine}\nComes to ₪${orderTotal} total. Let me know once it's confirmed and we'll go over the details!`;
+    };
+
+    return {
+      isHome: this.state.page === 'home',
+      isAbout: this.state.page === 'about',
+      goHome: () => { this.setState({ page: 'home', showProduct: false, showCart: false, showCheckout: false }); window.scrollTo(0, 0); },
+      goAbout: () => { this.setState({ page: 'about' }); window.scrollTo(0, 0); },
+      goShop: (e) => this.goShop(e),
+      notifyMe: () => this.notifyMe(),
+      notifyCopied: this.state.notified,
+      pairs,
+      card0: pairs[0], card1: pairs[1], card2: pairs[2], card3: pairs[3],
+      card4: pairs[4], card5: pairs[5], card6: pairs[6], card7: pairs[7],
+      featured,
+      selected,
+      qty: this.state.qty,
+      pqty: this.state.pqty,
+      addLabel: this.state.added ? 'Added to cart' : 'Add to cart',
+      pAddLabel: 'Add to cart',
+      inc: () => this.setState({ qty: Math.min(this.state.qty + 1, 9) }),
+      dec: () => this.setState({ qty: Math.max(this.state.qty - 1, 1) }),
+      addMain: (e) => { this.flyToCart(e); this.addToCart(featured.name, this.state.qty); this.setState({ qty: 1 }); },
+      pinc: () => this.setState({ pqty: Math.min(this.state.pqty + 1, 9) }),
+      pdec: () => this.setState({ pqty: Math.max(this.state.pqty - 1, 1) }),
+
+      bumpClass: this.state.bump ? ' cart-bump' : '',
+      addedPulseClass: this.state.bump ? ' add-shrink' : '',
+
+      showProduct: this.state.showProduct,
+      closeProduct: () => this.setState({ showProduct: false }),
+
+      showCart: this.state.showCart,
+      openCart: () => this.setState({ showCart: true, showProduct: false }),
+      closeCart: () => this.setState({ showCart: false }),
+      cartLines,
+      cartEmpty: cartLines.length === 0,
+      cartHasItems: cartLines.length > 0,
+      cartCount,
+      subtotal,
+      shippingCost,
+      shippingOn,
+      orderTotal,
+      toggleShipping: () => this.setState({ shipping: !this.state.shipping }),
+      shipBoxBg: this.state.shipping ? '#4f8fc0' : 'transparent',
+      shipCheckMark: this.state.shipping ? '✓' : '',
+
+      showCheckout: this.state.showCheckout,
+      goCheckout: () => this.setState({ showCart: false, showCheckout: true, showCopiedNote: false }),
+      backToCart: () => this.setState({ showCheckout: false, showCart: true }),
+
+      showCopiedNote: this.state.showCopiedNote,
+      igProfileUrl: `https://instagram.com/${IG_HANDLE}`,
+      goInstagram: () => {
+        const summary = buildOrderMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        this.setState({ showCopiedNote: true });
+      },
+      mailtoHref: (() => {
+        const body = buildOrderMessage();
+        return `mailto:omivase@gmail.com?subject=${encodeURIComponent('OMI order')}&body=${encodeURIComponent(body)}`;
+      })(),
+
+      stop: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>
